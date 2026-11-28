@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELOX LIVING | Modern Auto &amp; Smart Home Essentials</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; line-height: 1.5; }
+    .promo { background: #0284c7; color: #fff; text-align: center; font-size: 13px; font-weight: 700; padding: 9px 14px; letter-spacing: 0.3px; }
+    header { background: #090d16; color: #fff; padding: 16px 20px; position: sticky; top: 0; z-index: 50; border-bottom: 1px solid #1e293b; }
+    .nav { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-size: 21px; font-weight: 900; letter-spacing: 1px; }
+    .brand span { color: #38bdf8; }
+    .cart-btn { background: #38bdf8; color: #090d16; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 14px; cursor: pointer; }
+    .hero { background: linear-gradient(135deg, #090d16 0%, #1e293b 100%); color: #fff; text-align: center; padding: 64px 20px; }
+    .hero h1 { font-size: 36px; font-weight: 900; max-width: 740px; margin: 0 auto 14px; line-height: 1.15; }
+    .hero p { color: #cbd5e1; font-size: 16px; max-width: 580px; margin: 0 auto 28px; }
+    .tabs { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .tab { background: #1e293b; color: #fff; border: 1px solid #334155; padding: 10px 22px; border-radius: 999px; font-weight: 700; font-size: 14px; cursor: pointer; }
+    .tab.active { background: #38bdf8; color: #090d16; border-color: #38bdf8; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 48px 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+    .card { background: #fff; border-radius: 16px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05); display: flex; flex-direction: column; justify-content: space-between; }
+    .img-box { background: linear-gradient(135deg, #e2e8f0, #cbd5e1); height: 175px; display: flex; align-items: center; justify-content: center; font-size: 50px; position: relative; }
+    .tag { position: absolute; top: 12px; left: 12px; background: #090d16; color: #38bdf8; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; letter-spacing: 0.5px; }
+    .card-body { padding: 20px; }
+    .card h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+    .card p { font-size: 13px; color: #475569; margin-bottom: 14px; }
+    .price-row { display: flex; justify-content: space-between; align-items: center; }
+    .price { font-size: 22px; font-weight: 900; color: #090d16; }
+    .old-price { font-size: 13px; color: #94a3b8; text-decoration: line-through; margin-left: 6px; }
+    .add-btn { background: #090d16; color: #fff; border: none; padding: 11px 16px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer; }
+    .add-btn:hover { background: #0284c7; }
+    .trust { background: #fff; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; padding: 38px 20px; }
+    .trust-grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; text-align: center; }
+    .trust h4 { font-weight: 800; font-size: 16px; margin-bottom: 4px; }
+    .trust p { font-size: 13px; color: #64748b; }
+    footer { background: #090d16; color: #94a3b8; text-align: center; padding: 28px 16px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="promo">🚚 FREE WORLDWIDE EXPRESS SHIPPING ON ORDERS OVER $50 • 30-DAY GUARANTEE</div>
+  <header>
+    <div class="nav">
+      <div class="brand">VELOX <span>LIVING</span></div>
+      <button class="cart-btn" onclick="checkout()">🛒 Cart (<span id="count">0</span>) • $<span id="total">0</span></button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Next-Gen Upgrades for Your Drive &amp; Smart Home</h1>
+    <p>Curated automotive accessories and intelligent home gadgets engineered for everyday convenience.</p>
+    <div class="tabs">
+      <button class="tab active" onclick="filterItems('all', this)">All Bestsellers</button>
+      <button class="tab" onclick="filterItems('car', this)">🚗 Auto Gear</button>
+      <button class="tab" onclick="filterItems('home', this)">🏠 Smart Home</button>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="grid" id="products"></div>
+  </section>
+
+  <section class="trust">
+    <div class="trust-grid">
+      <div><h4>⚡ Fast Tracked Shipping</h4><p>Live tracking number sent within 24 hours of purchase.</p></div>
+      <div><h4>🔒 100% Secure Checkout</h4><p>Encrypted payments via PayPal &amp; major credit cards.</p></div>
+      <div><h4>⭐ 4.9/5 Verified Reviews</h4><p>Loved by thousands of drivers &amp; homeowners worldwide.</p></div>
+    </div>
+  </section>
+
+  <footer>© 2026 VELOX LIVING • All Rights Reserved</footer>
+
+  <script>
+    const items = [
+      { id: 1, cat: 'car', icon: '📱', tag: 'AUTO BESTSELLER', name: 'Velox MagCharge 15W Car Mount', desc: 'Ultra-strong magnetic wireless charger engineered for any air vent or dashboard.', price: 34, old: 59 },
+      { id: 2, cat: 'car', icon: '🧹', tag: 'VIRAL GADGET', name: 'AeroVac Pro Cordless Car Vacuum', desc: '12,000Pa dual suction & blower tool to clean seats, vents, and tight crevices fast.', price: 42, old: 75 },
+      { id: 3, cat: 'car', icon: '📹', tag: 'TOP RATED', name: 'VisionGuard 4K Dual Dash Cam', desc: 'Front & rear crystal-clear recording with night vision and 24/7 parking monitor.', price: 69, old: 119 },
+      { id: 4, cat: 'home', icon: '💡', tag: 'HOME BESTSELLER', name: 'Lumina Motion-Sensor LED Bars', desc: 'USB-C rechargeable wireless light bars for kitchens, closets, and hallways.', price: 29, old: 49 },
+      { id: 5, cat: 'home', icon: '☕', tag: 'SMART HOME', name: 'ThermoMix Smart Self-Stirring Mug', desc: 'Maintains your exact drink temperature for hours with one-touch auto-mixing.', price: 38, old: 65 },
+      { id: 6, cat: 'home', icon: '🔌', tag: 'SPACE SAVER', name: 'TriFold 3-in-1 Magnetic Dock', desc: 'Simultaneous fast charging station for phone, smartwatch, and wireless earbuds.', price: 45, old: 79 }
+    ];
+
+    let cart = [];
+
+    function render(filter = 'all') {
+      const box = document.getElementById('products');
+      box.innerHTML = items
+        .filter(i => filter === 'all' || i.cat === filter)
+        .map(i => `
+          <div class="card">
+            <div>
+              <div class="img-box"><span class="tag">${i.tag}</span>${i.icon}</div>
+              <div class="card-body">
+                <h3>${i.name}</h3>
+                <p>${i.desc}</p>
+              </div>
+            </div>
+            <div class="card-body" style="padding-top:0">
+              <div class="price-row">
+                <div><span class="price">$${i.price}</span><span class="old-price">$${i.old}</span></div>
+                <button class="add-btn" onclick="addToCart(${i.price}, '${i.name}')">+ Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+    }
+
+    function filterItems(cat, btn) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      render(cat);
+    }
+
+    function addToCart(price, name) {
+      cart.push({ price, name });
+      document.getElementById('count').innerText = cart.length;
+      document.getElementById('total').innerText = cart.reduce((s, x) => s + x.price, 0);
+    }
+
+    function checkout() {
+      if (!cart.length) return alert('Your cart is empty! Add a product first.');
+      const total = cart.reduce((s, x) => s + x.price, 0);
+      alert('VELOX LIVING Checkout — Total: $' + total + '\n(Connect your PayPal / Stripe link here to accept live orders!)');
+    }
+
+    render();
+  </script>
+</body>
+</html>
